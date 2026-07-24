@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-07-24T18:52:35.800Z",
+  "mode": "OFFICIAL_FCC_EXTENSION_REGISTERED_AWAITING_TEE",
+  "chain_id": "114",
+  "scaffold": ".fcc/fce-sign",
+  "extension_id": "0x0000000000000000000000000000000000000000000000000000000000010098",
+  "instruction_sender": "0xb5E81b755A275519759A15CE31BD51382691A0A8",
+  "simulated_tee": true,
+  "local_mode": false,
+  "next_step": "Start HTTPS tunnel to local port 6674, set EXT_PROXY_URL, then rerun npm run e2e:coston2.",
+  "instruction_sender_explorer": "https://coston2-explorer.flare.network/address/0xb5E81b755A275519759A15CE31BD51382691A0A8",
+  "flare_tee_manager": "0x1a9C4A0f9D76c0b1D91d22E24E573a9b377618aE",
+  "txs": {
+    "instruction_sender_deploy": "0xe0b9249d643014bdaaad83b89417ebae7ed018a30ad125e46fbde5e167e130c5",
+    "flare_tee_manager_calls": [
+      "0x66feba1e24e6c2e3b37396b2440bb1bc6f458ca853e575229782d9c3099f12e4",
+      "0x0b45048a03f5d8f62a1ac7963c9a132874852a4814e75fda0f9d480bf81d4e33",
+      "0x5d2389b7dc9b342c06e2e92e4d5e2f474ec7fff76549426396c05245d1de8fc2",
+      "0x4aef299a08d851aa3e01dd15e477905a15fe2bb3816d81fc8d93111f2f14641e"
+    ]
+  },
+  "evidence": {
+    "instruction_sender_deploy": {
+      "hash": "0xe0b9249d643014bdaaad83b89417ebae7ed018a30ad125e46fbde5e167e130c5",
+      "block_number": 33210644,
+      "timestamp": "2026-07-24T18:52:25.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0xe0b9249d643014bdaaad83b89417ebae7ed018a30ad125e46fbde5e167e130c5"
+    },
+    "flare_tee_manager_calls": [
+      {
+        "hash": "0x66feba1e24e6c2e3b37396b2440bb1bc6f458ca853e575229782d9c3099f12e4",
+        "block_number": 33210645,
+        "timestamp": "2026-07-24T18:52:30.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0x66feba1e24e6c2e3b37396b2440bb1bc6f458ca853e575229782d9c3099f12e4"
+      },
+      {
+        "hash": "0x0b45048a03f5d8f62a1ac7963c9a132874852a4814e75fda0f9d480bf81d4e33",
+        "block_number": 33210647,
+        "timestamp": "2026-07-24T18:52:32.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0x0b45048a03f5d8f62a1ac7963c9a132874852a4814e75fda0f9d480bf81d4e33"
+      },
+      {
+        "hash": "0x5d2389b7dc9b342c06e2e92e4d5e2f474ec7fff76549426396c05245d1de8fc2",
+        "block_number": 33210648,
+        "timestamp": "2026-07-24T18:52:33.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0x5d2389b7dc9b342c06e2e92e4d5e2f474ec7fff76549426396c05245d1de8fc2"
+      },
+      {
+        "hash": "0x4aef299a08d851aa3e01dd15e477905a15fe2bb3816d81fc8d93111f2f14641e",
+        "block_number": 33210649,
+        "timestamp": "2026-07-24T18:52:34.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0x4aef299a08d851aa3e01dd15e477905a15fe2bb3816d81fc8d93111f2f14641e"
+      }
+    ]
+  }
+}

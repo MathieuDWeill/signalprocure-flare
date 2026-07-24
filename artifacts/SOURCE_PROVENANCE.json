@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-24T16:05:40.532603+00:00",
+  "generated_at": "2026-07-24T18:55:07.316768+00:00",
   "purpose": "Reproducible source manifest for hackathon judging. This is not a security audit.",
   "files": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "path": "contracts/SignalProcureEscrow.sol",
-      "sha256": "e9be26960f86fe5b22a5855c0087e7c67a477b334fa0522e7257d51f47da2baf",
-      "bytes": 10378
+      "sha256": "b78b8ca5efb24146d3e6b7f6c211210e7040cabf2852906ebd103efcdc85ccde",
+      "bytes": 11118
     },
     {
       "path": "contracts/interfaces/IERC20Minimal.sol",
@@ -78,14 +78,19 @@
       "bytes": 3351
     },
     {
+      "path": "fcc_extension/official_handlers.py",
+      "sha256": "505e432326f68be2109813d8d5c657d2bbf7a74f4f92e21cfa5dab5d7ce59c26",
+      "bytes": 2603
+    },
+    {
       "path": "scripts/coston2_finalize.js",
       "sha256": "1a465cc4d2c6c27696e8fbe0241d9162da99cdd59f83f415c5463aea51d60251",
       "bytes": 3078
     },
     {
       "path": "scripts/coston2_prepare.js",
-      "sha256": "bfc9f1622a0d6878e67cdf254ead778708710031f3e99b35e638a082e460d1ea",
-      "bytes": 3500
+      "sha256": "cd89ec010c98478ff19e11f5a633f8ead5895512d49beaf27bdaa91007522e91",
+      "bytes": 4367
     },
     {
       "path": "scripts/demo_local.sh",
@@ -94,8 +99,23 @@
     },
     {
       "path": "scripts/deploy.js",
-      "sha256": "f3c1560efed2982eaa7ef0dea441a170ba002105355f55bdcefa5fdb5d883e09",
-      "bytes": 2187
+      "sha256": "361b2d2fc978b3a445020ebb85af8f8be835b9997c339240a366f227a7967706",
+      "bytes": 3658
+    },
+    {
+      "path": "scripts/e2e_coston2.js",
+      "sha256": "3f545fe70e8bb7b87693e383fab3e16e31562050df2789146c5abbbbe8b709ae",
+      "bytes": 7089
+    },
+    {
+      "path": "scripts/fcc_identity.js",
+      "sha256": "ff62ccba970bd745d2619e8280593403ddec7f4f77830301c59d84e9e4211f26",
+      "bytes": 1998
+    },
+    {
+      "path": "scripts/fcc_prepare_official.js",
+      "sha256": "e714295b1afa7c9bdbca4610cbce8460b9b2b44ed9a6f19169311742de7c0e55",
+      "bytes": 7261
     },
     {
       "path": "scripts/generate_provenance.py",
@@ -123,14 +143,19 @@
       "bytes": 1173
     },
     {
+      "path": "scripts/wallet_status.js",
+      "sha256": "7354f31cfdc00fc77809ef0fb51677e2e7392422d2b8c2863c7bcd35bddc5c0d",
+      "bytes": 2604
+    },
+    {
       "path": "test/SignalProcureEscrow.js",
-      "sha256": "aafe6799e1da39c996f5b5137e0db68b5e3349dbe0b3993142b95f015e34bcaa",
-      "bytes": 12915
+      "sha256": "34ae1a3d72edddbf2a8b14fc6265e0996747e51878adccd53b4c4a4cefc645ed",
+      "bytes": 15942
     },
     {
       "path": "tests/test_api.py",
-      "sha256": "3ee6a705602055bbf2c8f3af2b83617f540e137b00543d8ca9d0013b1c6c5180",
-      "bytes": 738
+      "sha256": "d533b30b0ac7f164ea1c9ad57a317a3eed6cacd5fdaa118b16cb9e37e74a865e",
+      "bytes": 760
     },
     {
       "path": "tests/test_core.py",
@@ -139,8 +164,8 @@
     },
     {
       "path": "tests/test_fcc_core.py",
-      "sha256": "a75757f8a5cae3292ae498975216af746569647b9f1db529b3dd747a123ed920",
-      "bytes": 1375
+      "sha256": "66d03e8a9ab662457af2d01b2bba7af245a197548181b4aef0dd9ee7e041c98d",
+      "bytes": 2874
     },
     {
       "path": "docs/ARCHITECTURE.md",

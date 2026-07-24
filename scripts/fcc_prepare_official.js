@@ -135,6 +135,18 @@ contract InstructionSender {
     }
 
     function evaluateBids(bytes calldata privatePayload) external payable returns (bytes32 instructionId) {
+        instructionId = _sendEvaluation(privatePayload);
+    }
+
+    function updateKey(bytes calldata privatePayload) external payable returns (bytes32 instructionId) {
+        instructionId = _sendEvaluation(privatePayload);
+    }
+
+    function sign(bytes calldata privatePayload) external payable returns (bytes32 instructionId) {
+        instructionId = _sendEvaluation(privatePayload);
+    }
+
+    function _sendEvaluation(bytes calldata privatePayload) internal returns (bytes32 instructionId) {
         address[] memory teeIds = TEE_MACHINE_REGISTRY.getRandomTeeIds(_getExtensionId(), 1);
         address[] memory cosigners = new address[](0);
         ITeeExtensionRegistry.TeeInstructionParams memory params = ITeeExtensionRegistry.TeeInstructionParams({

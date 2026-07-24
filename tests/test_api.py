@@ -21,7 +21,7 @@ def test_evidence_does_not_fake_deployment():
     r = client.get("/evidence")
     assert r.status_code == 200
     body = r.json()
-    assert body["status"] in {"local_only", "coston2_configured"}
+    assert body["status"] in {"local_only", "coston2_deployed", "coston2_e2e_verified"}
     if body["status"] == "local_only":
         assert body["deployment"] is None
     assert "local_e2e" in body

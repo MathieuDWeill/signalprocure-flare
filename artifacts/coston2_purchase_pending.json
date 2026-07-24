@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-07-24T18:46:57.998Z",
+  "mode": "COSTON2_AWAITING_FCC_DECISION",
+  "chain_id": "114",
+  "buyer": "0x52579432De52f0A8b06262c98963931dC587E38B",
+  "purchase_id": "0",
+  "escrow": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+  "token": "0x0b6A3645c240605887a5532109323A3E12273dc7",
+  "token_symbol": "FTestXRP",
+  "token_decimals": 6,
+  "amount": "100000",
+  "decision_deadline": "1784922404",
+  "rfq_commitment": "0x6873dd96fbfc322cfe6d6cb65a2775291bbc2430ae0c8e66048f4ee8ebb24cdd",
+  "bid_bundle_commitment": "0x5d670dde1450a67c1d28513f877a1481b4aa1939885722ad03766bea0297bead",
+  "state_after_request": 2,
+  "txs": {
+    "approve": "0x7d809e30b699f3273e83fbe978d3d596baef94bbeedeca232ee9e1efbcefc533",
+    "create": "0xea3ea3d9baa07f32e9370c9d523402def66c3b6bcb78c6bcab0ca51e4a3daa8c",
+    "fund": "0x5fca0e8f912faaf4117ff7388b5d29fe8692ea8fe0af1f96ff641896eb9556c5",
+    "request_decision": "0xf54e5efe21239646f56fc6b533a814d823fd23cfc68fef6f0b0e3ea27384920f"
+  },
+  "evidence": {
+    "approve": {
+      "hash": "0x7d809e30b699f3273e83fbe978d3d596baef94bbeedeca232ee9e1efbcefc533",
+      "block_number": 33210520,
+      "timestamp": "2026-07-24T18:46:47.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0x7d809e30b699f3273e83fbe978d3d596baef94bbeedeca232ee9e1efbcefc533"
+    },
+    "create": {
+      "hash": "0xea3ea3d9baa07f32e9370c9d523402def66c3b6bcb78c6bcab0ca51e4a3daa8c",
+      "block_number": 33210525,
+      "timestamp": "2026-07-24T18:46:52.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0xea3ea3d9baa07f32e9370c9d523402def66c3b6bcb78c6bcab0ca51e4a3daa8c"
+    },
+    "fund": {
+      "hash": "0x5fca0e8f912faaf4117ff7388b5d29fe8692ea8fe0af1f96ff641896eb9556c5",
+      "block_number": 33210527,
+      "timestamp": "2026-07-24T18:46:54.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0x5fca0e8f912faaf4117ff7388b5d29fe8692ea8fe0af1f96ff641896eb9556c5"
+    },
+    "request_decision": {
+      "hash": "0xf54e5efe21239646f56fc6b533a814d823fd23cfc68fef6f0b0e3ea27384920f",
+      "block_number": 33210528,
+      "timestamp": "2026-07-24T18:46:56.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0xf54e5efe21239646f56fc6b533a814d823fd23cfc68fef6f0b0e3ea27384920f"
+    }
+  },
+  "next_step": "Submit the private payload to the registered official FCC extension, then run npm run finalize:coston2 with exact FCC ActionResult fields."
+}

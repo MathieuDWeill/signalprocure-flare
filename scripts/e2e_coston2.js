@@ -85,21 +85,43 @@ async function main() {
     return;
   }
 
+  const envFile = path.join(FCC, ".env.local.coston2");
+  const no0x = pk.slice(2);
+  upsertEnv(envFile, "DEPLOYMENT_PRIVATE_KEY", no0x);
+  upsertEnv(envFile, "INITIAL_OWNER", `"${status.wallet.address}"`);
+  upsertEnv(envFile, "EXT_PROXY_URL", process.env.EXT_PROXY_URL || "");
+  upsertEnv(envFile, "LANGUAGE", "python");
+  upsertEnv(envFile, "SIMULATED_TEE", "true");
+  upsertEnv(envFile, "LOCAL_MODE", "false");
+
+  run("bash", ["./scripts/use-chain.sh", "local", "coston2", "python"], { cwd: FCC });
+  run("bash", ["./scripts/pre-build.sh"], { cwd: FCC });
+
+  const extensionEnv = path.join(FCC, "config", "extension.env");
+  if (fs.existsSync(extensionEnv)) {
+    const body = fs.readFileSync(extensionEnv, "utf8");
+    const extensionId = (body.match(/^EXTENSION_ID=(.+)$/m) || [])[1] || null;
+    const instructionSender = (body.match(/^INSTRUCTION_SENDER=(.+)$/m) || [])[1] || null;
+    fs.mkdirSync(path.join(ROOT, "artifacts"), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, "artifacts", "fcc_extension_pending.json"), JSON.stringify({
+      generated_at: new Date().toISOString(),
+      mode: "OFFICIAL_FCC_EXTENSION_REGISTERED_AWAITING_TEE",
+      chain_id: "114",
+      scaffold: ".fcc/fce-sign",
+      extension_id: extensionId,
+      instruction_sender: instructionSender,
+      simulated_tee: true,
+      local_mode: false,
+      next_step: "Start HTTPS tunnel to local port 6674, set EXT_PROXY_URL, then rerun npm run e2e:coston2."
+    }, null, 2));
+  }
+
   const extProxyUrl = process.env.EXT_PROXY_URL || "";
   if (!extProxyUrl || extProxyUrl.includes("<your_ngrok_url>")) {
     manual("start an HTTPS tunnel to local port 6674 and set EXT_PROXY_URL to its public URL.", "EXT_PROXY_URL=https://<your-tunnel> npm run e2e:coston2");
     return;
   }
-
-  const envFile = path.join(FCC, ".env.local.coston2");
-  const no0x = pk.slice(2);
-  upsertEnv(envFile, "DEPLOYMENT_PRIVATE_KEY", no0x);
-  upsertEnv(envFile, "INITIAL_OWNER", `"${status.wallet.address}"`);
   upsertEnv(envFile, "EXT_PROXY_URL", extProxyUrl);
-  upsertEnv(envFile, "LANGUAGE", "python");
-  upsertEnv(envFile, "SIMULATED_TEE", "true");
-  upsertEnv(envFile, "LOCAL_MODE", "false");
-
   run("bash", ["./scripts/use-chain.sh", "local", "coston2", "python"], { cwd: FCC });
 
   const proxyToml = path.join(FCC, "config", "proxy", "extension_proxy.coston2.docker.toml");
@@ -113,7 +135,6 @@ async function main() {
     return;
   }
 
-  run("bash", ["./scripts/pre-build.sh"], { cwd: FCC });
   run("bash", ["./scripts/start-services.sh"], { cwd: FCC });
   run("bash", ["./scripts/post-build.sh"], { cwd: FCC });
 
