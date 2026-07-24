@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-07-24T16:05:40.532603+00:00",
+  "purpose": "Reproducible source manifest for hackathon judging. This is not a security audit.",
+  "files": [
+    {
+      "path": "contracts/MockERC20.sol",
+      "sha256": "bc30a7fbe3683a6589bb2f46da8ae85b75b1b54b09e4390ba196bde8da3d1e6e",
+      "bytes": 1133
+    },
+    {
+      "path": "contracts/MockFlareContractRegistry.sol",
+      "sha256": "d245cedc5a852144476829a0038038960476c48f4385bbc3c96d4c8c47df2010",
+      "bytes": 454
+    },
+    {
+      "path": "contracts/MockFtso.sol",
+      "sha256": "3376aec938c526ddb1dc3d5dd1c7327937118563bd9d6a0c1061a5b3ac43840d",
+      "bytes": 306
+    },
+    {
+      "path": "contracts/SignalProcureEscrow.sol",
+      "sha256": "e9be26960f86fe5b22a5855c0087e7c67a477b334fa0522e7257d51f47da2baf",
+      "bytes": 10378
+    },
+    {
+      "path": "contracts/interfaces/IERC20Minimal.sol",
+      "sha256": "617ea5822cbe1035dcb20eb2ee79d5956200883f1e7f638b37cadfc3f04680e6",
+      "bytes": 327
+    },
+    {
+      "path": "contracts/interfaces/IFlareContractRegistry.sol",
+      "sha256": "d699030b047b47d7855784ca9ba8b0bbe077d33a0d8fddda38ac8c6acf11251d",
+      "bytes": 189
+    },
+    {
+      "path": "contracts/interfaces/IFtsoV2.sol",
+      "sha256": "ab3f8890208da741c85df892042ab062fb16792c4cce7c547b1a6b814a16b41e",
+      "bytes": 186
+    },
+    {
+      "path": "app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "app/api.py",
+      "sha256": "255faf134f1f436b24b75c068306d43e3da6a2323d876eb01db8aad1a8e12d01",
+      "bytes": 3340
+    },
+    {
+      "path": "app/core.py",
+      "sha256": "d4a2d8aa5cbbe6fe4e46fbd5b4e99562e8df03af5e7de09e1dfa384ca6c63d73",
+      "bytes": 6118
+    },
+    {
+      "path": "app/fcc_adapter.py",
+      "sha256": "67926061c7ac849fa8e5aac6b7ad3e62eecd75f453e77ecb873d2b48a83e40d7",
+      "bytes": 1259
+    },
+    {
+      "path": "app/ui.py",
+      "sha256": "788361de231126ad5ff9df45d558305e217cffb0609e9795caa395c4c26ab60d",
+      "bytes": 6961
+    },
+    {
+      "path": "fcc_extension/README.md",
+      "sha256": "5480824adc564154343c185188bc98877d90b8581586847c1352c9d208f03847",
+      "bytes": 1324
+    },
+    {
+      "path": "fcc_extension/RESULT_DATA_SCHEMA.md",
+      "sha256": "1ee78abc2683936192744589f396d59fadf9a62aeee7e630758eaad18937b127",
+      "bytes": 1167
+    },
+    {
+      "path": "fcc_extension/handler_core.py",
+      "sha256": "174ce45ff3f851ea5d80e24578d042193c045b69da28bdf556efa5cc75d4d16b",
+      "bytes": 3351
+    },
+    {
+      "path": "scripts/coston2_finalize.js",
+      "sha256": "1a465cc4d2c6c27696e8fbe0241d9162da99cdd59f83f415c5463aea51d60251",
+      "bytes": 3078
+    },
+    {
+      "path": "scripts/coston2_prepare.js",
+      "sha256": "bfc9f1622a0d6878e67cdf254ead778708710031f3e99b35e638a082e460d1ea",
+      "bytes": 3500
+    },
+    {
+      "path": "scripts/demo_local.sh",
+      "sha256": "c5be0302599ff0f4415424dd2f47b7802b0611c10501b90ece2006e57b251269",
+      "bytes": 329
+    },
+    {
+      "path": "scripts/deploy.js",
+      "sha256": "f3c1560efed2982eaa7ef0dea441a170ba002105355f55bdcefa5fdb5d883e09",
+      "bytes": 2187
+    },
+    {
+      "path": "scripts/generate_provenance.py",
+      "sha256": "0ec0f73a7f2227b36efbb7f32f2e51b1c527c8ee1ef4ad881d3ebba040be6142",
+      "bytes": 927
+    },
+    {
+      "path": "scripts/generate_submission_bundle.py",
+      "sha256": "d8324f8079c57c915b32600ccb375bd89a7f1c72f0d2e59e320b29086fe28be5",
+      "bytes": 3220
+    },
+    {
+      "path": "scripts/local_e2e.js",
+      "sha256": "00e469f12915b5c9de420aad24a575d0c743f181aa6606b06c5e64c9e7d1dad7",
+      "bytes": 4946
+    },
+    {
+      "path": "scripts/preflight.js",
+      "sha256": "d808a052ab092641311f83201bcae2f6a59fd2b29b27daf4a3b7f3cbf84778fb",
+      "bytes": 1355
+    },
+    {
+      "path": "scripts/readiness.sh",
+      "sha256": "0927285ae2439609d1a2dee1afaec32ac9df0216aada36c205b21154efe54a35",
+      "bytes": 1173
+    },
+    {
+      "path": "test/SignalProcureEscrow.js",
+      "sha256": "aafe6799e1da39c996f5b5137e0db68b5e3349dbe0b3993142b95f015e34bcaa",
+      "bytes": 12915
+    },
+    {
+      "path": "tests/test_api.py",
+      "sha256": "3ee6a705602055bbf2c8f3af2b83617f540e137b00543d8ca9d0013b1c6c5180",
+      "bytes": 738
+    },
+    {
+      "path": "tests/test_core.py",
+      "sha256": "cc969265758bf2e0882d23ebc8cb07996303277b8c312592b762bcf21002e0fe",
+      "bytes": 649
+    },
+    {
+      "path": "tests/test_fcc_core.py",
+      "sha256": "a75757f8a5cae3292ae498975216af746569647b9f1db529b3dd747a123ed920",
+      "bytes": 1375
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "b73fd8fe82a888d65e0712ff3e4bc7c3856d2a6b48f368aa357dc7ca6dd8c5ef",
+      "bytes": 1126
+    },
+    {
+      "path": "docs/CODEX_FINALIZE.md",
+      "sha256": "b25e444bf1e605ed60f4d2a7234f803a6a987befbdcd8294df0c254a40c3e0e3",
+      "bytes": 1686
+    },
+    {
+      "path": "docs/FCC_COSTON2_RUNBOOK.md",
+      "sha256": "73ea66ad68009a8a33fbe88c0cc698105e41bc4fb3de081460708906234d8655",
+      "bytes": 2546
+    },
+    {
+      "path": "docs/JUDGE_FAQ.md",
+      "sha256": "a5a100a1d27c2f65c4592a480c4ee547ba265a84fa3d337d3e0aa9715c508e51",
+      "bytes": 2131
+    },
+    {
+      "path": "docs/JUDGE_RUNBOOK.md",
+      "sha256": "c09ea0ba451bb618799b812729de358172649ceb5b056fe598e95a272f167f1e",
+      "bytes": 1501
+    },
+    {
+      "path": "docs/SCORECARD.md",
+      "sha256": "94c27ebcac0857c00d106d7aefec70efa65a4051068323447bf6d54b421ce42d",
+      "bytes": 1000
+    },
+    {
+      "path": "docs/SUBMISSION.md",
+      "sha256": "b5eaa42669354e7403e24497c8fd5e837d979a6918908681d889bcc25f535495",
+      "bytes": 2068
+    },
+    {
+      "path": "docs/THREAT_MODEL.md",
+      "sha256": "da19e4cf18947cab44b0c7a75c59fb49e5fc1e81ee8eb889dbf3b9b2d5add9bd",
+      "bytes": 1478
+    },
+    {
+      "path": "docs/VERIFIED_FLARE_2026.md",
+      "sha256": "e3e6fc04e712657eaa6f5731e290ae6e68e042f156cfcf1497bb5be08a5014ce",
+      "bytes": 1545
+    },
+    {
+      "path": "docs/VIDEO_SCRIPT.md",
+      "sha256": "d36b5a9e9ae100d78f7e89c84ac4cf6eb102712ab67ccfd0d840992bc0b60385",
+      "bytes": 1334
+    }
+  ]
+}

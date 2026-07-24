@@ -1,0 +1,11 @@
+{
+  "rfq": {
+    "id": "RFQ-0042",
+    "buyer": "Asterion Robotics",
+    "item": "Precision actuator housing",
+    "quantity": 1600,
+    "budget_eur": 18400,
+    "incoterm": "DAP Niort"
+  },
+  "note": "Synthetic demonstration data. No real supplier relationship or traction is claimed."
+}

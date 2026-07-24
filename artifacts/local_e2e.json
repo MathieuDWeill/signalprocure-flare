@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-07-24T16:05:42.192Z",
+  "mode": "LOCAL_HARDHAT_CRYPTOGRAPHIC_E2E",
+  "integrity_note": "This proves the contract/signature/state-machine integration locally. It is NOT Coston2 and NOT FCC evidence.",
+  "chain_id": "31337",
+  "escrow": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+  "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "registry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "ftso": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "buyer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "tee_signer": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "amount": "16560000",
+  "xrp_usd_mock_wei": "550000000000000000",
+  "commitments": {
+    "rfq": "0xee0a5b352257260fb4dc0b0c1e5a2f0cc76d2652caf2543f84c19db024a485f3",
+    "bids": "0x21ede0ef89e581f6e62cffc1c6530d0129337d765cb0c06f421a5a99cf9ea67a",
+    "decision": "0xeef609ff803cad857791d275b84aafe8c55ceaf12b6ab9cdd13bb4cc60dfb4c0"
+  },
+  "fcc_action_result_compatibility": {
+    "action_id": "0xef439df8a1e272815acea0c48c32f18bf876a4ba7d7035f12d75f0fa742f324b",
+    "submission_tag": "submit",
+    "status": 1,
+    "result_hash": "0x55bc5258e261825eeb72befef5f0ea39381624197bdf73869ffbad91ab10af23",
+    "payload_hash": "0x3d023224c744471673fbe6bef002561ce37fba34f0778297e1513d7cdd4ae505"
+  },
+  "txs": {
+    "create": "0x3a99c16998b02985ca01dc2157042fa4d1340e4eae7ebe5ad309c766ba6e7949",
+    "fund": "0x12a4e6020a5d60b2ae78b1a7d70618d6b9c87a2e52b8bdaa5656c17c5c7fb6d9",
+    "request_decision": "0x2a77c26f1c52ac4c54da624cb0efc22bfd9d1f19e99b2244e0e8de4163f343be",
+    "relay_decision": "0x789d350c9dd92741e99f8b96fde29eb65b7b833756a01c4c78aa870e43fc1cb6",
+    "settle": "0xa5c1cc77c742df97a26871dfa0e3519656ea522f203c994c9a7943481d75dbf5"
+  },
+  "final_supplier_balance": "16560000"
+}

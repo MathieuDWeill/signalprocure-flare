@@ -1,0 +1,19 @@
+{
+  "name": "signalprocure-flare",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test:contracts": "hardhat test",
+    "deploy:coston2": "hardhat run scripts/deploy.js --network coston2",
+    "preflight:coston2": "node scripts/preflight.js",
+    "e2e:local": "hardhat run scripts/local_e2e.js",
+    "prepare:coston2": "hardhat run scripts/coston2_prepare.js --network coston2",
+    "finalize:coston2": "hardhat run scripts/coston2_finalize.js --network coston2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "dotenv": "^16.6.1",
+    "hardhat": "^2.26.1"
+  }
+}

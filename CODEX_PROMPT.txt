@@ -1,0 +1,32 @@
+You are the final integration engineer for SignalProcure, a Flare Summer Signal 2026 submission. Read README.md, docs/CODEX_FINALIZE.md, docs/JUDGE_RUNBOOK.md, docs/THREAT_MODEL.md, docs/VERIFIED_FLARE_2026.md and fcc_extension/README.md before editing.
+
+Goal: leave this repository in a verifiable, judge-ready Coston2 state with the smallest robust set of changes. Do not redesign the product unless necessary.
+
+NON-NEGOTIABLE INTEGRITY RULES
+- Never invent FCC deployment, attestation, users, suppliers, traction, addresses, tx hashes, screenshots or test results.
+- Label Flare's documented local simulated-TEE-on-real-Coston2 mode accurately as simulated TEE, not production confidential hardware.
+- Demo suppliers are synthetic.
+- FTestXRP on Coston2 is not mainnet FXRP.
+
+EXECUTION ORDER
+1. Create/activate Python env and run `python -m pytest -q` (currently expected: 8 passing).
+2. Run `npm install --no-audit --no-fund`, `npm run compile`, `npm run test:contracts`. Fix any Solidity/Hardhat incompatibility without weakening tests.
+3. Run `npm run preflight:coston2`; confirm chainId 114, FlareContractRegistry and FTestXRP code/token metadata.
+4. Re-verify current official Flare docs. FlareContractRegistry is intentionally the trusted registry; SignalProcure resolves FtsoV2 dynamically. Update only if official interfaces changed.
+5. Complete the FCC path using the CURRENT OFFICIAL Flare FCC scaffold. Prefer Python because `fcc_extension/handler_core.py` is ready to transplant. Keep framework base code intact. Wire the decrypted instruction bytes into `evaluate_private_payload()` and return the minimal result. Use the official registry/proxy/machine registration flow from current docs.
+6. For hackathon proof, use the documented simulated TEE against the REAL Coston2 chain if a production GCP Confidential Space deployment is impractical. Preserve truthful labeling in README/UI/submission.
+7. Deploy SignalProcureEscrow to Coston2 with a disposable funded key. Set `TEE_SIGNER_ADDRESS` to the actual signer used by the FCC/simulated-TEE flow. `scripts/deploy.js` must generate `artifacts/deployment.json` with real chain evidence.
+8. Obtain/use FTestXRP on Coston2 and execute one end-to-end purchase: create -> fund -> request decision -> FCC computation -> relayFccDecision -> settle. Use the exact current FCC `ActionResult` envelope. `SignalProcureEscrow.relayFccDecision()` already implements the documented `TEE_ACTION_RESULT` domain separation and `ActionResult.Hash()` reconstruction. Follow `fcc_extension/RESULT_DATA_SCHEMA.md`; do not reintroduce a custom signature path. Capture every relevant tx hash in `artifacts/e2e.json`. Do not fake this file.
+9. Wire `/evidence` and Streamlit judge panel to display real deployment/e2e artifacts, with explorer links. Keep local-only warnings when artifacts are absent.
+10. Run `python scripts/generate_submission_bundle.py`, update placeholders/links, and make `artifacts/DORAHACKS_FINAL.md` submission-ready.
+11. Run `./scripts/readiness.sh`, CI-equivalent commands, and produce `artifacts/READINESS_REPORT.md` listing exact commands/results, deployed addresses, tx hashes, FCC mode, remaining limitations, repo/demo/video links.
+12. Keep git clean and commit logical changes if this repo is under git.
+
+HIGH-VALUE OPTIONAL WORK ONLY AFTER THE ABOVE PASSES
+- explorer link helpers;
+- improve the existing `prepare:coston2` / `finalize:coston2` helpers if the official proxy response shape requires it;
+- screenshot/demo recording assets;
+- contract verification on the appropriate Flare explorer if supported;
+- tighten signer verification to current FCC registry/attestation semantics if official interfaces make this practical.
+
+DO NOT spend time on speculative features, tokenomics, dashboards, fake traction or visual redesign before the end-to-end Coston2 evidence is real.

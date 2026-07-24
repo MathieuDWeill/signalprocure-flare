@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      DEMO_MODE: "true"
+    ports:
+      - "8000:8000"
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    environment:
+      STREAMLIT_API_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"

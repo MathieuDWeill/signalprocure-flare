@@ -1,0 +1,13 @@
+.env
+.venv/
+.venv312/
+__pycache__/
+.pytest_cache/
+node_modules/
+artifacts/contracts/
+artifacts/build-info/
+cache/hardhat-artifacts/
+cache/hardhat-cache/
+cache/
+coverage/
+.DS_Store
