@@ -42,7 +42,8 @@ contract SignalProcureEscrow {
     event DecisionRelayed(uint256 indexed id, address indexed supplier, bytes32 decisionCommitment);
     event PurchaseSettled(uint256 indexed id, address indexed supplier, uint256 amount);
     event PurchaseCancelled(uint256 indexed id, uint256 refundedAmount);
-    event TeeSignerUpdated(address indexed signer);
+    event TeeSignerInitialized(address indexed signer, string evidence);
+    event TeeSignerUpdated(address indexed previousSigner, address indexed signer, string evidence);
 
     error Unauthorized();
     error InvalidState();
@@ -52,16 +53,18 @@ contract SignalProcureEscrow {
     error DecisionExpired();
     error DecisionStillPending();
     error InvalidSupplier();
+    error TeeSignerUnset();
     error InvalidSignature();
     error TransferFailed();
     error ReentrantCall();
 
     constructor(address _teeSigner, address _flareContractRegistry, bytes21 _xrpUsdFeedId) {
-        if (_teeSigner == address(0) || _flareContractRegistry == address(0)) revert InvalidAddress();
+        if (_flareContractRegistry == address(0)) revert InvalidAddress();
         owner = msg.sender;
         teeSigner = _teeSigner;
         flareContractRegistry = IFlareContractRegistry(_flareContractRegistry);
         xrpUsdFeedId = _xrpUsdFeedId;
+        if (_teeSigner != address(0)) emit TeeSignerInitialized(_teeSigner, "constructor");
     }
 
     modifier onlyOwner() {
@@ -76,10 +79,19 @@ contract SignalProcureEscrow {
         _entered = 0;
     }
 
-    function setTeeSigner(address signer) external onlyOwner {
+    function initializeTeeSigner(address signer, string calldata evidence) external onlyOwner {
+        if (teeSigner != address(0)) revert InvalidState();
         if (signer == address(0)) revert InvalidAddress();
         teeSigner = signer;
-        emit TeeSignerUpdated(signer);
+        emit TeeSignerInitialized(signer, evidence);
+    }
+
+    function rotateTeeSigner(address signer, string calldata evidence) external onlyOwner {
+        if (teeSigner == address(0)) revert TeeSignerUnset();
+        if (signer == address(0)) revert InvalidAddress();
+        address previousSigner = teeSigner;
+        teeSigner = signer;
+        emit TeeSignerUpdated(previousSigner, signer, evidence);
     }
 
     function createPurchase(
@@ -139,6 +151,7 @@ contract SignalProcureEscrow {
         uint8 status,
         bytes calldata signature
     ) external {
+        if (teeSigner == address(0)) revert TeeSignerUnset();
         if (status != 1) revert InvalidSignature();
         bytes32 resultHash = keccak256(abi.encodePacked(
             keccak256(resultData),

@@ -7,7 +7,11 @@
     "test:contracts": "hardhat test",
     "deploy:coston2": "hardhat run scripts/deploy.js --network coston2",
     "preflight:coston2": "node scripts/preflight.js",
+    "wallet:status": "node scripts/wallet_status.js",
+    "fcc:prepare": "node scripts/fcc_prepare_official.js",
+    "fcc:identity": "node scripts/fcc_identity.js",
     "e2e:local": "hardhat run scripts/local_e2e.js",
+    "e2e:coston2": "node scripts/e2e_coston2.js",
     "prepare:coston2": "hardhat run scripts/coston2_prepare.js --network coston2",
     "finalize:coston2": "hardhat run scripts/coston2_finalize.js --network coston2"
   },

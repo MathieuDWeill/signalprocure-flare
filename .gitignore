@@ -1,4 +1,6 @@
 .env
+.fcc/
+external/
 .venv/
 .venv312/
 __pycache__/

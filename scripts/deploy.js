@@ -8,11 +8,6 @@ const COSTON2_FTESTXRP = "0x0b6A3645c240605887a5532109323A3E12273dc7";
 const XRP_USD_FEED_ID = "0x015852502f55534400000000000000000000000000";
 
 async function main() {
-  const teeSigner = process.env.TEE_SIGNER_ADDRESS;
-  if (!teeSigner || !ethers.isAddress(teeSigner)) {
-    throw new Error("Set TEE_SIGNER_ADDRESS to the signer used by the FCC extension/simulated TEE");
-  }
-
   const [deployer] = await ethers.getSigners();
   const chain = await ethers.provider.getNetwork();
   if (network.name === "coston2" && chain.chainId !== 114n) throw new Error(`Wrong chain: ${chain.chainId}`);
@@ -26,10 +21,21 @@ async function main() {
   if (ftsoV2 === ethers.ZeroAddress) throw new Error("FtsoV2 not resolved from FlareContractRegistry");
 
   const Factory = await ethers.getContractFactory("SignalProcureEscrow");
-  const c = await Factory.deploy(teeSigner, FLARE_CONTRACT_REGISTRY, XRP_USD_FEED_ID);
+  const c = await Factory.deploy(ethers.ZeroAddress, FLARE_CONTRACT_REGISTRY, XRP_USD_FEED_ID);
   await c.waitForDeployment();
   const contractAddress = await c.getAddress();
   const deploymentTx = c.deploymentTransaction();
+
+  let teeSigner = null;
+  let teeSignerInitializationTx = null;
+  const configuredSigner = process.env.FCC_TEE_SIGNER_ADDRESS || process.env.TEE_SIGNER_ADDRESS || "";
+  if (configuredSigner) {
+    if (!ethers.isAddress(configuredSigner)) throw new Error("FCC_TEE_SIGNER_ADDRESS/TEE_SIGNER_ADDRESS is not a valid address");
+    const tx = await c.initializeTeeSigner(configuredSigner, process.env.FCC_TEE_SIGNER_EVIDENCE || "provided-by-fcc-registration");
+    await tx.wait();
+    teeSigner = configuredSigner;
+    teeSignerInitializationTx = tx.hash;
+  }
 
   const out = {
     generated_at: new Date().toISOString(),
@@ -43,6 +49,10 @@ async function main() {
     xrp_usd_feed_id: XRP_USD_FEED_ID,
     settlement_token_coston2_ftestxrp: COSTON2_FTESTXRP,
     tee_signer: teeSigner,
+    tee_signer_initialization_tx: teeSignerInitializationTx,
+    tee_signer_note: teeSigner
+      ? "Initialized from FCC_TEE_SIGNER_ADDRESS/TEE_SIGNER_ADDRESS supplied by FCC registration workflow."
+      : "Unset at deployment. Initialize only after obtaining the registered FCC TEE machine/signer identity.",
   };
   fs.mkdirSync(path.join(__dirname, "..", "artifacts"), { recursive: true });
   fs.writeFileSync(path.join(__dirname, "..", "artifacts", "deployment.json"), JSON.stringify(out, null, 2));

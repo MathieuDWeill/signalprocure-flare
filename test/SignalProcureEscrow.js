@@ -63,6 +63,53 @@ async function buildFccResult(ctx, overrides = {}) {
 }
 
 describe("SignalProcureEscrow", function () {
+  it("deploys with the TEE signer unset and rejects relays until initialized", async function () {
+    const [buyer, supplier, outsider, tee] = await ethers.getSigners();
+    const Token = await ethers.getContractFactory("MockERC20");
+    const token = await Token.deploy();
+    const Ftso = await ethers.getContractFactory("MockFtso");
+    const ftso = await Ftso.deploy();
+    const Registry = await ethers.getContractFactory("MockFlareContractRegistry");
+    const registry = await Registry.deploy();
+    await registry.setContractAddress("FtsoV2", await ftso.getAddress());
+    const Escrow = await ethers.getContractFactory("SignalProcureEscrow");
+    const escrow = await Escrow.deploy(ethers.ZeroAddress, await registry.getAddress(), "0x015852502f55534400000000000000000000000000");
+    const ctx = { buyer, supplier, outsider, tee, token, ftso, registry, escrow };
+    await createFundRequest(ctx);
+    const r = await buildFccResult(ctx);
+    await expect(escrow.relayFccDecision(r.resultData, r.actionId, r.tag, r.status, r.sig))
+      .to.be.revertedWithCustomError(escrow, "TeeSignerUnset");
+  });
+
+  it("allows owner to initialize signer once from FCC registration evidence", async function () {
+    const [owner, signer, nextSigner, outsider] = await ethers.getSigners();
+    const Registry = await ethers.getContractFactory("MockFlareContractRegistry");
+    const registry = await Registry.deploy();
+    const Escrow = await ethers.getContractFactory("SignalProcureEscrow");
+    const escrow = await Escrow.deploy(ethers.ZeroAddress, await registry.getAddress(), "0x015852502f55534400000000000000000000000000");
+    await expect(escrow.initializeTeeSigner(signer.address, "fcc-extension:0x1234"))
+      .to.emit(escrow, "TeeSignerInitialized")
+      .withArgs(signer.address, "fcc-extension:0x1234");
+    expect(await escrow.teeSigner()).to.equal(signer.address);
+    await expect(escrow.initializeTeeSigner(nextSigner.address, "second-init"))
+      .to.be.revertedWithCustomError(escrow, "InvalidState");
+    await expect(escrow.connect(outsider).rotateTeeSigner(nextSigner.address, "not-owner"))
+      .to.be.revertedWithCustomError(escrow, "Unauthorized");
+    await expect(escrow.connect(owner).rotateTeeSigner(nextSigner.address, "fcc-rotation:0x5678"))
+      .to.emit(escrow, "TeeSignerUpdated")
+      .withArgs(signer.address, nextSigner.address, "fcc-rotation:0x5678");
+  });
+
+  it("rejects unauthorized signer initialization", async function () {
+    const [, signer, outsider] = await ethers.getSigners();
+    const Registry = await ethers.getContractFactory("MockFlareContractRegistry");
+    const registry = await Registry.deploy();
+    const Escrow = await ethers.getContractFactory("SignalProcureEscrow");
+    const escrow = await Escrow.deploy(ethers.ZeroAddress, await registry.getAddress(), "0x015852502f55534400000000000000000000000000");
+    await expect(escrow.connect(outsider).initializeTeeSigner(signer.address, "bad"))
+      .to.be.revertedWithCustomError(escrow, "Unauthorized");
+  });
+
   it("accepts FCC ActionResult, awards, and settles", async function () {
     const ctx = await deployFixture();
     const { amount } = await createFundRequest(ctx);
