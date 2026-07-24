@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:04,260
+Supplier bids contain sensitive pricing and commercial terms.
+
+2
+00:00:04,260 --> 00:00:08,520
+Putting them on a public blockchain is not an option.
+
+3
+00:00:08,520 --> 00:00:12,648
+But keeping the entire decision inside a traditional software
+
+4
+00:00:12,648 --> 00:00:16,776
+platform means trusting the platform. SignalProcure uses Flare to
+
+5
+00:00:16,776 --> 00:00:20,904
+combine confidentiality with verifiability.
+
+6
+00:00:20,904 --> 00:00:24,200
+Supplier bids are evaluated through Flare Confidential Compute.
+
+7
+00:00:24,200 --> 00:00:27,496
+Losing bids and their commercial terms do not need to be published
+
+8
+00:00:27,496 --> 00:00:30,792
+on-chain.
+
+9
+00:00:30,792 --> 00:00:35,484
+For this hackathon deployment, SignalProcure uses the official Flare
+
+10
+00:00:35,484 --> 00:00:40,176
+FCC simulated-TEE workflow connected to the real Coston2 network.
+
+11
+00:00:40,176 --> 00:00:44,652
+The resulting ActionResult is signed by the registered FCC TEE
+
+12
+00:00:44,652 --> 00:00:49,128
+identity and verified by the SignalProcure escrow contract on-chain.
+
+13
+00:00:49,128 --> 00:00:53,916
+Once the decision is verified, the winning supplier is settled in
+
+14
+00:00:53,916 --> 00:00:58,704
+FTestXRP. This transaction happened on Coston2.
+
+15
+00:00:58,704 --> 00:01:02,640
+The judge can independently verify the contract, FCC relay,
+
+16
+00:01:02,640 --> 00:01:06,576
+settlement transaction, and final Settled state.
+
+17
+00:01:06,576 --> 00:01:11,544
+SignalProcure. Private inputs, verifiable decisions, and
+
+18
+00:01:11,544 --> 00:01:16,512
+interoperable settlement. Built on Flare.

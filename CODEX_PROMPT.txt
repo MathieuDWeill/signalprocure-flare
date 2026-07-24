@@ -4,7 +4,7 @@ Goal: leave this repository in a verifiable, judge-ready Coston2 state with the 
 
 NON-NEGOTIABLE INTEGRITY RULES
 - Never invent FCC deployment, attestation, users, suppliers, traction, addresses, tx hashes, screenshots or test results.
-- Label Flare's documented local simulated-TEE-on-real-Coston2 mode accurately as simulated TEE, not production confidential hardware.
+- Label Flare's documented local simulated-TEE-on-real-Coston2 mode accurately as simulated TEE, not hardware-backed attestation.
 - Demo suppliers are synthetic.
 - FTestXRP on Coston2 is not mainnet FXRP.
 

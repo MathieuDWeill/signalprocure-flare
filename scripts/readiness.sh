@@ -31,5 +31,5 @@ if p.exists():
     missing=[k for k in required if not d.get(k)]
     print('deployment artifact:', 'OK' if not missing else f'MISSING {missing}')
 else:
-    print('deployment artifact: LOCAL ONLY (expected before Coston2 deploy)')
+    print('deployment artifact: MISSING')
 PY

@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-07-24T22:34:56.272Z",
+  "mode": "COSTON2_OFFICIAL_FCC_COMPATIBLE_PURCHASE",
+  "chain_id": "114",
+  "buyer": "0x52579432De52f0A8b06262c98963931dC587E38B",
+  "escrow": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+  "token": "0x0b6A3645c240605887a5532109323A3E12273dc7",
+  "token_symbol": "FTestXRP",
+  "token_decimals": 6,
+  "purchase_id": "1",
+  "amount": "100000",
+  "decision_deadline": "1784936087",
+  "rfq_commitment": "0x1495056f309befe925dd86cdd71f34a817a4dfc8eff75fb96fc2ad685fcf5c6d",
+  "bid_bundle_commitment": "0x5d65f7574d7b5b8ec0a8d75df2f21403c5e4206ae7fee3b84efbea6ab3a1df37",
+  "state_after_request": 2,
+  "txs": {
+    "approve": "0x28a64f22a6483ae5e80dc1bff6b9601f5eca0b4a24d4df739886ee5fa9064070",
+    "create": "0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15",
+    "fund": "0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29",
+    "request_decision": "0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096"
+  },
+  "evidence": {
+    "approve": {
+      "hash": "0x28a64f22a6483ae5e80dc1bff6b9601f5eca0b4a24d4df739886ee5fa9064070",
+      "block_number": 33215459,
+      "timestamp": "2026-07-24T22:34:49.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0x28a64f22a6483ae5e80dc1bff6b9601f5eca0b4a24d4df739886ee5fa9064070"
+    },
+    "create": {
+      "hash": "0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15",
+      "block_number": 33215461,
+      "timestamp": "2026-07-24T22:34:51.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15"
+    },
+    "fund": {
+      "hash": "0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29",
+      "block_number": 33215463,
+      "timestamp": "2026-07-24T22:34:53.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29"
+    },
+    "request_decision": {
+      "hash": "0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096",
+      "block_number": 33215465,
+      "timestamp": "2026-07-24T22:34:55.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096"
+    }
+  }
+}

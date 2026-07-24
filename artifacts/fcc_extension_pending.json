@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-07-24T18:52:35.800Z",
-  "mode": "OFFICIAL_FCC_EXTENSION_REGISTERED_AWAITING_TEE",
+  "generated_at": "2026-07-24T22:31:57.867Z",
+  "mode": "OFFICIAL_FCC_TEE_IDENTITY_OBTAINED",
   "chain_id": "114",
   "scaffold": ".fcc/fce-sign",
   "extension_id": "0x0000000000000000000000000000000000000000000000000000000000010098",
   "instruction_sender": "0xb5E81b755A275519759A15CE31BD51382691A0A8",
   "simulated_tee": true,
   "local_mode": false,
-  "next_step": "Start HTTPS tunnel to local port 6674, set EXT_PROXY_URL, then rerun npm run e2e:coston2.",
+  "next_step": "Submit the pending procurement instruction to the official FCC proxy and relay the ActionResult on-chain.",
   "instruction_sender_explorer": "https://coston2-explorer.flare.network/address/0xb5E81b755A275519759A15CE31BD51382691A0A8",
   "flare_tee_manager": "0x1a9C4A0f9D76c0b1D91d22E24E573a9b377618aE",
   "txs": {
@@ -52,5 +52,30 @@
         "explorer_url": "https://coston2-explorer.flare.network/tx/0x4aef299a08d851aa3e01dd15e477905a15fe2bb3816d81fc8d93111f2f14641e"
       }
     ]
+  },
+  "ext_proxy_url": "https://hat-rise-algorithm-wonderful.trycloudflare.com",
+  "tee_identity": {
+    "extProxyUrl": "https://hat-rise-algorithm-wonderful.trycloudflare.com",
+    "fccMode": "simulated-tee-on-real-coston2",
+    "signer": "0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe",
+    "machineData": {
+      "extensionId": "0x0000000000000000000000000000000000000000000000000000000000010098",
+      "initialOwner": "0x52579432de52f0a8b06262c98963931dc587e38b",
+      "codeHash": "0x194844cf417dde867073e5ab7199fa4d21fd82b5dbe2bdea8b3d7fc18d10fdc2",
+      "platform": "0x544553545f504c4154464f524d00000000000000000000000000000000000000",
+      "publicKey": {
+        "x": "0x118e716e5f91c427c1c9724a9161644b3321705da927a815fc1a617ae55ff9e2",
+        "y": "0xdbc203fc6438b5a3cf667dd09df424bffdafb1b0613b37562c7d621a9fbb261f"
+      },
+      "governanceHash": "0xa80ca3020428639f49f28b8c4cce6811f78316aac497b591cb0d9ec709a7220d"
+    },
+    "attestationMode": "simulated"
+  },
+  "signalprocure_escrow": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+  "tee_signer_initialization": {
+    "hash": "0x9d5792a5fa3660ce37527a4c7314cfcb0ff1945b09f3359073f8c1cc3492b412",
+    "block_number": 33215402,
+    "timestamp": "2026-07-24T22:31:54.000Z",
+    "explorer_url": "https://coston2-explorer.flare.network/tx/0x9d5792a5fa3660ce37527a4c7314cfcb0ff1945b09f3359073f8c1cc3492b412"
   }
 }

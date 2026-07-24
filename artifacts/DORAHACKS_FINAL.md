@@ -1,40 +1,104 @@
-# SignalProcure — DoraHacks final copy
+# SignalProcure
 
-## Selected bounties
+## Selected Bounties
+
 - Confidential Compute Apps
 - Interoperable Asset Products
 
-## One-liner
-SignalProcure lets companies and AI agents evaluate supplier bids privately inside Flare Confidential Compute, publish only a verifiable award, and settle the winning supplier with FAssets-compatible XRP liquidity.
+## Short Product Description
 
-## Target user
-Procurement teams, sourcing platforms, treasury teams, and autonomous purchasing agents that cannot reveal competitive bid terms on a public chain.
+SignalProcure is private procurement infrastructure for AI agents on Flare. It lets a buyer commit an RFQ, evaluate supplier bids through Flare Confidential Compute, verify the confidential award on-chain, and settle the winning supplier with an XRP-compatible asset.
 
-## Product flow
-Private RFQ → encrypted bid bundle → deterministic policy in FCC → TEE-signed award → on-chain verification → FTestXRP/FXRP-compatible settlement.
+Private supplier bids. Verifiable confidential decisions. Interoperable XRP settlement.
 
-## Flare integration
-1. **FCC:** raw supplier bids and policy evaluation are designed to execute inside a TEE extension; only the winner and cryptographic commitments leave the private boundary.
-2. **FAssets:** the escrow accepts the Coston2 FTestXRP ERC-20 (`0x0b6A3645c240605887a5532109323A3E12273dc7`) and is mainnet-FXRP compatible.
-3. **FTSOv2:** XRP/USD is resolved through FlareContractRegistry and read from FTSOv2 for a protocol-native price reference.
+## Target User
 
-## Evidence
-- Status: **LOCAL ONLY — deploy before submission**
-- SignalProcureEscrow: `<DEPLOY_ME>`
-- Deployment transaction: `<DEPLOY_TX>`
-- FCC/simulated-TEE signer: `<FCC_TEE_SIGNER>`
-- RFQ commitment: `0x1495056f309befe925dd86cdd71f34a817a4dfc8eff75fb96fc2ad685fcf5c6d`
-- Bid bundle commitment: `0x5d65f7574d7b5b8ec0a8d75df2f21403c5e4206ae7fee3b84efbea6ab3a1df37`
-- Policy commitment: `0xf995974206d357a12f4db626c91bc4d32e2fd817e44912201ec24cc2d596ca55`
+Procurement teams, sourcing platforms, treasury teams, and autonomous purchasing agents that need competitive supplier bidding without publishing raw commercial terms on-chain.
 
-## What was built during Summer Signal
-Flare-specific escrow, chain/domain-bound confidential award verification, FAssets settlement path, FTSOv2 registry integration, FCC handler core, deterministic procurement policy, API/UI, deployment evidence tooling, tests and judge documentation.
+## Demo / Video
 
-## Existing work disclosure
-The general procurement-agent thesis predates Summer Signal. The Flare-specific smart contracts, FCC architecture/handler, Flare protocol integrations and hackathon demo are the new work represented by this repository. Update this paragraph against git history before submission.
+Final demo video: `artifacts/video/signalprocure_flare_submission.mp4`
+Thumbnail: `artifacts/video/thumbnail.png`
+Video manifest: `artifacts/video/video_manifest.json`
 
-## Integrity note
-Synthetic suppliers in the demo are illustrative. Do not claim real users, live procurement spend, production FCC attestation, Coston2 transactions, or partner traction unless separately evidenced.
+## GitHub
+
+Public repository URL: `https://github.com/MathieuDWeill/signalprocure-flare`
+
+## How Flare Is Used
+
+SignalProcure was demonstrated using the official Flare Confidential Compute simulated-TEE developer workflow connected to real Coston2.
+
+- **Flare Confidential Compute:** the procurement decision path uses FCC extension registration, instruction submission, FCC `ActionResult`, simulated-TEE signing identity, and on-chain signature verification.
+- **Coston2:** the escrow deployment, procurement lifecycle, FCC relay, and supplier settlement are real Coston2 transactions.
+- **FTestXRP / FAssets-compatible settlement:** the winning supplier was settled in FTestXRP on Coston2. The escrow is asset-generic and designed for FXRP-compatible settlement.
+- **FTSOv2:** the contract resolves FtsoV2 through FlareContractRegistry and exposes an XRP/USD reference price read.
+
+Honest FCC scope: TEE hardware attestation is simulated in this developer mode. The Coston2 transactions and FCC `ActionResult` path are real.
+
+## Deployment Details
+
+| Item | Value |
+| --- | --- |
+| Network | Coston2, chainId `114` |
+| SignalProcureEscrow | `0x33145C082811c5E88ce055DAD816aE540a89da94` |
+| Escrow explorer | `https://coston2-explorer.flare.network/address/0x33145C082811c5E88ce055DAD816aE540a89da94` |
+| FCC extension ID | `0x0000000000000000000000000000000000000000000000000000000000010098` |
+| InstructionSender | `0xb5E81b755A275519759A15CE31BD51382691A0A8` |
+| TEE signer | `0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe` |
+| Purchase ID | `1` |
+| Settlement token | FTestXRP `0x0b6A3645c240605887a5532109323A3E12273dc7` |
+| Settlement amount | `100000` raw FTestXRP |
+| Supplier | `0x3333333333333333333333333333333333333333` |
+| Supplier balance delta | `0 -> 100000` raw FTestXRP |
+| Final state | `Settled` |
+
+Key transactions:
+
+- Purchase create: `https://coston2-explorer.flare.network/tx/0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15`
+- Purchase fund: `https://coston2-explorer.flare.network/tx/0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29`
+- Decision request: `https://coston2-explorer.flare.network/tx/0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096`
+- FCC instruction submit: `https://coston2-explorer.flare.network/tx/0x7bf07fd858370d6af6586182e8573e745e579d4cd3590625afc4feee2618115d`
+- FCC decision relay: `https://coston2-explorer.flare.network/tx/0x234033dd681cda44ab97bb328c8d62cf9f515ac5b2ebfe6052b8bb17dca639b8`
+- Supplier settlement: `https://coston2-explorer.flare.network/tx/0xba3a663497b35bfa5978fc30bc85c65c4d08441cb300cf4a0ca200f70474e103`
+
+Canonical evidence:
+
+- `artifacts/coston2_fcc_final_evidence.json`
+- `artifacts/coston2_readonly_verification.json`
+
+## What Was Newly Built
+
+- Flare-specific `SignalProcureEscrow` contract.
+- FCC `ActionResult` verification in Solidity.
+- Official FCC simulated-TEE developer workflow integration on Coston2.
+- Private bid commitment model and canonical commitment verification.
+- Fail-closed FCC handler semantics.
+- FTestXRP supplier settlement path.
+- Coston2 evidence recorder and read-only verifier.
+- Local API/UI, policy engine, tests, demo video, and judge documentation.
+
+Prior concept reused: the general procurement-agent product thesis and sourcing workflow.
+
+## Traction / Testing Statement
+
+No production users or commercial traction are claimed. The submission is backed by automated local tests and real Coston2 execution evidence:
+
+- Solidity tests: 21 passing.
+- Python tests: 9 passing.
+- Local cryptographic E2E: passing.
+- Coston2 preflight: passing.
+- Read-only Coston2 verification: passing.
+- Final video validation: 76.49s, 1920x1080, H.264, AAC, Edge TTS voice `en-US-GuyNeural`.
+
+## Technical Note: Purchase 0
+
+An earlier purchase, `0`, used a non-canonical bid-bundle commitment and was intentionally left unfinalized when the FCC handler rejected it. The verification was not weakened to make the transaction succeed. Purchase `1` uses the canonical commitment and completed successfully. This demonstrates fail-closed behavior.
 
 ## Roadmap
-Pilot private RFQs with design partners; add supplier credential proofs, disputes/milestone releases, stable-value quote conversion, and production-grade confidential deployment.
+
+- Production FCC deployment with hardware attestation when available.
+- Supplier credential proofs and compliance gates.
+- Milestone escrow, disputes, and partial settlement.
+- Stable-value quote conversion using Flare price feeds.
+- SDK for autonomous buyer agents.

@@ -39,6 +39,19 @@ function main() {
     run("git", ["-C", WORK, "reset", "--hard", "origin/main"]);
   }
 
+  // fce-sign main currently builds the extension server from tee-node v0.0.20,
+  // while tee-proxy v0.0.18 imports tee-node v0.0.21. Keeping them mismatched
+  // makes the official proxy reject the TEE_INFO bootstrap signature.
+  for (const dockerfile of ["Dockerfile", path.join("python", "Dockerfile"), path.join("typescript", "Dockerfile")]) {
+    const file = path.join(WORK, dockerfile);
+    if (fs.existsSync(file)) {
+      replaceInFile(file, [
+        [/ARG TEE_NODE_VERSION=v0\.0\.20/g, "ARG TEE_NODE_VERSION=v0.0.21"],
+        [/tee-node v0\.0\.20/g, "tee-node v0.0.21"],
+      ]);
+    }
+  }
+
   ensureDir(path.join(WORK, "python", "signalprocure"));
   copy(path.join(ROOT, "app", "core.py"), path.join(WORK, "python", "signalprocure", "core.py"));
   copy(path.join(ROOT, "fcc_extension", "handler_core.py"), path.join(WORK, "python", "signalprocure", "handler_core.py"));

@@ -21,4 +21,4 @@ SignalProcure's handler does:
 
 Follow the current Flare guide at `https://dev.flare.network/fcc/guides/sign-extension` and select the Python implementation. Keep Flare's `python/base/` framework intact. Adapt the app handler so decrypted instruction bytes are passed to `evaluate_private_payload()`, then ABI/package the returned public result using the scaffold's official result mechanism.
 
-For a Coston2 hackathon demo, Flare documents **local simulated TEE against the real Coston2 chain** (`SIMULATED_TEE=true`, `LOCAL_MODE=false`). Label this accurately in the submission; do not call simulated attestation production TEE.
+For a Coston2 hackathon demo, Flare documents **local simulated TEE against the real Coston2 chain** (`SIMULATED_TEE=true`, `LOCAL_MODE=false`). Label this accurately in the submission; do not describe simulated attestation as hardware-backed.

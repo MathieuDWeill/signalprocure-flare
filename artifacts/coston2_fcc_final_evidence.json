@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-07-24T22:37:59.354Z",
+  "status": "SETTLED",
+  "chain_id": "114",
+  "ext_proxy_url": "https://hat-rise-algorithm-wonderful.trycloudflare.com",
+  "signalprocure_escrow": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+  "signalprocure_escrow_explorer": "https://coston2-explorer.flare.network/address/0x33145C082811c5E88ce055DAD816aE540a89da94",
+  "original_purchase_compatibility": {
+    "purchase_id": "0",
+    "on_chain_bid_bundle_commitment": "0x5d670dde1450a67c1d28513f877a1481b4aa1939885722ad03766bea0297bead",
+    "canonical_private_bid_commitment": "0x5d65f7574d7b5b8ec0a8d75df2f21403c5e4206ae7fee3b84efbea6ab3a1df37",
+    "compatible": false
+  },
+  "purchase_id": "1",
+  "instruction_sender": "0xb5E81b755A275519759A15CE31BD51382691A0A8",
+  "extension_id": "0x0000000000000000000000000000000000000000000000000000000000010098",
+  "tee_id": "0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe",
+  "tee_signer": "0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe",
+  "fcc_action_result": {
+    "polled_instruction_id": "0xbbaaa73e8d548bde576909c80ff18a6d8ef380c86bd667cf0b33c6f469de481b",
+    "result_id": "0xbbaaa73e8d548bde576909c80ff18a6d8ef380c86bd667cf0b33c6f469de481b",
+    "submission_tag": "threshold",
+    "status": 1,
+    "data": "0x000000000000000000000000000000000000000000000000000000000000000100000000000000000000000033145c082811c5e88ce055dad816ae540a89da9400000000000000000000000052579432de52f0a8b06262c98963931dc587e38b0000000000000000000000000b6a3645c240605887a5532109323a3e12273dc700000000000000000000000000000000000000000000000000000000000186a00000000000000000000000003333333333333333333333333333333333333333b9e4b39094e852994ff4bd6904128ab9b4b49ef3a00e8dc62a231ee12271667a1495056f309befe925dd86cdd71f34a817a4dfc8eff75fb96fc2ad685fcf5c6d5d65f7574d7b5b8ec0a8d75df2f21403c5e4206ae7fee3b84efbea6ab3a1df37000000000000000000000000000000000000000000000000000000006a63f697",
+    "signature": "0xa5450326c6207e99a433d84f6fbbb6ad79bb66fcf245693dd6241604a60753d512ddda587e72b9f17804ad613d15466ac027b8fddb557dfac3545eb9fb8d20ff00",
+    "proxy_signature": "0x921716aab2467b2d0b69c8b7ae7a146fe10fe91a056420ae5fa54c7824c4ed663525e96a3fec530f5d42f79078786ca44c89bdcec8e58e2f1038dc73a0efa6b301",
+    "predicted_instruction_id": "0x56192b73c384da0d8e661d062eda2e40a595a201451458fb4349bd6d19ae66bd",
+    "instruction_id_candidate_count": 71
+  },
+  "confidential_decision_public_fields": {
+    "supplier": "0x3333333333333333333333333333333333333333",
+    "decision_commitment": "0xb9e4b39094e852994ff4bd6904128ab9b4b49ef3a00e8dc62a231ee12271667a",
+    "rfq_commitment": "0x1495056f309befe925dd86cdd71f34a817a4dfc8eff75fb96fc2ad685fcf5c6d",
+    "bid_bundle_commitment": "0x5d65f7574d7b5b8ec0a8d75df2f21403c5e4206ae7fee3b84efbea6ab3a1df37"
+  },
+  "ftestxrp_amount_raw": "100000",
+  "supplier_balance_before_raw": "0",
+  "supplier_balance_after_raw": "100000",
+  "supplier_balance_delta_raw": "100000",
+  "final_state_numeric": 4,
+  "final_state": "Settled",
+  "txs": {
+    "purchase": {
+      "approve": "0x28a64f22a6483ae5e80dc1bff6b9601f5eca0b4a24d4df739886ee5fa9064070",
+      "create": "0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15",
+      "fund": "0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29",
+      "request_decision": "0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096"
+    },
+    "set_extension_id": null,
+    "submit_instruction": "0x7bf07fd858370d6af6586182e8573e745e579d4cd3590625afc4feee2618115d",
+    "relay_fcc_decision": "0x234033dd681cda44ab97bb328c8d62cf9f515ac5b2ebfe6052b8bb17dca639b8",
+    "settle": "0xba3a663497b35bfa5978fc30bc85c65c4d08441cb300cf4a0ca200f70474e103"
+  },
+  "evidence": {
+    "purchase": {
+      "approve": {
+        "hash": "0x28a64f22a6483ae5e80dc1bff6b9601f5eca0b4a24d4df739886ee5fa9064070",
+        "block_number": 33215459,
+        "timestamp": "2026-07-24T22:34:49.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0x28a64f22a6483ae5e80dc1bff6b9601f5eca0b4a24d4df739886ee5fa9064070"
+      },
+      "create": {
+        "hash": "0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15",
+        "block_number": 33215461,
+        "timestamp": "2026-07-24T22:34:51.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15"
+      },
+      "fund": {
+        "hash": "0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29",
+        "block_number": 33215463,
+        "timestamp": "2026-07-24T22:34:53.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29"
+      },
+      "request_decision": {
+        "hash": "0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096",
+        "block_number": 33215465,
+        "timestamp": "2026-07-24T22:34:55.000Z",
+        "explorer_url": "https://coston2-explorer.flare.network/tx/0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096"
+      }
+    },
+    "set_extension_id": null,
+    "submit_instruction": {
+      "hash": "0x7bf07fd858370d6af6586182e8573e745e579d4cd3590625afc4feee2618115d",
+      "block_number": 33215527,
+      "timestamp": "2026-07-24T22:37:35.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0x7bf07fd858370d6af6586182e8573e745e579d4cd3590625afc4feee2618115d"
+    },
+    "relay_fcc_decision": {
+      "hash": "0x234033dd681cda44ab97bb328c8d62cf9f515ac5b2ebfe6052b8bb17dca639b8",
+      "block_number": 33215544,
+      "timestamp": "2026-07-24T22:37:57.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0x234033dd681cda44ab97bb328c8d62cf9f515ac5b2ebfe6052b8bb17dca639b8"
+    },
+    "settle": {
+      "hash": "0xba3a663497b35bfa5978fc30bc85c65c4d08441cb300cf4a0ca200f70474e103",
+      "block_number": 33215546,
+      "timestamp": "2026-07-24T22:37:59.000Z",
+      "explorer_url": "https://coston2-explorer.flare.network/tx/0xba3a663497b35bfa5978fc30bc85c65c4d08441cb300cf4a0ca200f70474e103"
+    }
+  }
+}

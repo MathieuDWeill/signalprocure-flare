@@ -1,8 +1,11 @@
 .env
 .fcc/
 external/
+.cursor/
+.vscode/
 .venv/
 .venv312/
+.venv_video/
 __pycache__/
 .pytest_cache/
 node_modules/
@@ -12,4 +15,6 @@ cache/hardhat-artifacts/
 cache/hardhat-cache/
 cache/
 coverage/
+artifacts/video/_tmp/
+artifacts/video/_qa/
 .DS_Store

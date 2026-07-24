@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-07-24T23:13:58.479Z",
+  "mode": "READ_ONLY_COSTON2_RPC_VERIFICATION",
+  "rpc_chain_id": "114",
+  "latest_block": 33216278,
+  "escrow": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+  "escrow_code_bytes": 5410,
+  "purchase_id": "1",
+  "tee_signer_on_chain": "0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe",
+  "tee_signer_expected": "0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe",
+  "purchase": {
+    "buyer": "0x52579432De52f0A8b06262c98963931dC587E38B",
+    "token": "0x0b6A3645c240605887a5532109323A3E12273dc7",
+    "amount_raw": "100000",
+    "decision_deadline": "1784936087",
+    "rfq_commitment": "0x1495056f309befe925dd86cdd71f34a817a4dfc8eff75fb96fc2ad685fcf5c6d",
+    "bid_bundle_commitment": "0x5d65f7574d7b5b8ec0a8d75df2f21403c5e4206ae7fee3b84efbea6ab3a1df37",
+    "winning_supplier": "0x3333333333333333333333333333333333333333",
+    "decision_commitment": "0xb9e4b39094e852994ff4bd6904128ab9b4b49ef3a00e8dc62a231ee12271667a",
+    "state_numeric": 4,
+    "state": "Settled"
+  },
+  "supplier_balance": {
+    "supplier": "0x3333333333333333333333333333333333333333",
+    "token_symbol": "FTestXRP",
+    "token_decimals": 6,
+    "balance_raw": "100000",
+    "expected_after_raw": "100000"
+  },
+  "receipts": {
+    "approve": {
+      "hash": "0x28a64f22a6483ae5e80dc1bff6b9601f5eca0b4a24d4df739886ee5fa9064070",
+      "block_number": 33215459,
+      "status": 1,
+      "from": "0x52579432De52f0A8b06262c98963931dC587E38B",
+      "to": "0x0b6A3645c240605887a5532109323A3E12273dc7"
+    },
+    "create": {
+      "hash": "0xacc43b74aa642898e6c3501edd481d1e92c0ee546819b085fefa35b99aea2c15",
+      "block_number": 33215461,
+      "status": 1,
+      "from": "0x52579432De52f0A8b06262c98963931dC587E38B",
+      "to": "0x33145C082811c5E88ce055DAD816aE540a89da94"
+    },
+    "fund": {
+      "hash": "0x95e30cf4077ff436a43537ee38dcba1257a673c0ef7c8798f859e967bc46ca29",
+      "block_number": 33215463,
+      "status": 1,
+      "from": "0x52579432De52f0A8b06262c98963931dC587E38B",
+      "to": "0x33145C082811c5E88ce055DAD816aE540a89da94"
+    },
+    "request_decision": {
+      "hash": "0xe0916368fe027efe8c40deb45dce3db2cd299e3678499074b7c9d70a39689096",
+      "block_number": 33215465,
+      "status": 1,
+      "from": "0x52579432De52f0A8b06262c98963931dC587E38B",
+      "to": "0x33145C082811c5E88ce055DAD816aE540a89da94"
+    },
+    "submit_instruction": {
+      "hash": "0x7bf07fd858370d6af6586182e8573e745e579d4cd3590625afc4feee2618115d",
+      "block_number": 33215527,
+      "status": 1,
+      "from": "0x52579432De52f0A8b06262c98963931dC587E38B",
+      "to": "0xb5E81b755A275519759A15CE31BD51382691A0A8"
+    },
+    "relay_fcc_decision": {
+      "hash": "0x234033dd681cda44ab97bb328c8d62cf9f515ac5b2ebfe6052b8bb17dca639b8",
+      "block_number": 33215544,
+      "status": 1,
+      "from": "0x52579432De52f0A8b06262c98963931dC587E38B",
+      "to": "0x33145C082811c5E88ce055DAD816aE540a89da94"
+    },
+    "settle": {
+      "hash": "0xba3a663497b35bfa5978fc30bc85c65c4d08441cb300cf4a0ca200f70474e103",
+      "block_number": 33215546,
+      "status": 1,
+      "from": "0x52579432De52f0A8b06262c98963931dC587E38B",
+      "to": "0x33145C082811c5E88ce055DAD816aE540a89da94"
+    }
+  },
+  "checks": {
+    "chain_id_114": true,
+    "escrow_code_exists": true,
+    "purchase_1_exists": true,
+    "tee_signer_matches": true,
+    "final_state_settled": true,
+    "supplier_matches": true,
+    "amount_matches": true,
+    "supplier_balance_observes_settlement": true,
+    "relay_receipt_exists": true,
+    "settlement_receipt_exists": true
+  },
+  "ok": true
+}

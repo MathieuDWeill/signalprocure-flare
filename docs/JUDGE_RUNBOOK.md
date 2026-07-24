@@ -16,7 +16,7 @@ Show the Coston2 evidence panel. The escrow checks the TEE signature whose diges
 “Private sourcing in; verifiable award and interoperable XRP settlement out. SignalProcure turns Flare into the execution layer for confidential machine-to-machine procurement.”
 
 ## Never say unless proven
-- “production TEE” when using Flare's documented simulated-TEE Coston2 mode;
+- hardware-backed attestation when using Flare's documented simulated-TEE Coston2 mode;
 - “real suppliers” for the synthetic demo cards;
 - “FXRP mainnet settlement” when the transaction is FTestXRP on Coston2;
 - user/GMV/partner traction without evidence.

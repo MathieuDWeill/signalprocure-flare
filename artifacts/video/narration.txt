@@ -1,0 +1,15 @@
+Supplier bids contain sensitive pricing and commercial terms. Putting them on a public blockchain is not an option.
+
+But keeping the entire decision inside a traditional software platform means trusting the platform. SignalProcure uses Flare to combine confidentiality with verifiability.
+
+Supplier bids are evaluated through Flare Confidential Compute. Losing bids and their commercial terms do not need to be published on-chain.
+
+For this hackathon deployment, SignalProcure uses the official Flare FCC simulated-TEE workflow connected to the real Coston2 network.
+
+The resulting ActionResult is signed by the registered FCC TEE identity and verified by the SignalProcure escrow contract on-chain.
+
+Once the decision is verified, the winning supplier is settled in FTestXRP. This transaction happened on Coston2.
+
+The judge can independently verify the contract, FCC relay, settlement transaction, and final Settled state.
+
+SignalProcure. Private inputs, verifiable decisions, and interoperable settlement. Built on Flare.

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-24T18:46:38.676Z",
+  "generated_at": "2026-07-24T22:31:57.866Z",
   "network": "coston2",
   "chain_id": "114",
   "deployer": "0x52579432De52f0A8b06262c98963931dC587E38B",
@@ -16,8 +16,14 @@
   "ftso_v2_resolved": "0xC4e9c78EA53db782E28f28Fdf80BaF59336B304d",
   "xrp_usd_feed_id": "0x015852502f55534400000000000000000000000000",
   "settlement_token_coston2_ftestxrp": "0x0b6A3645c240605887a5532109323A3E12273dc7",
-  "tee_signer": null,
-  "tee_signer_initialization_tx": null,
-  "tee_signer_initialization": null,
-  "tee_signer_note": "Unset at deployment. Initialize only after obtaining the registered FCC TEE machine/signer identity."
+  "tee_signer": "0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe",
+  "tee_signer_initialization_tx": "0x9d5792a5fa3660ce37527a4c7314cfcb0ff1945b09f3359073f8c1cc3492b412",
+  "tee_signer_initialization": {
+    "hash": "0x9d5792a5fa3660ce37527a4c7314cfcb0ff1945b09f3359073f8c1cc3492b412",
+    "block_number": 33215402,
+    "timestamp": "2026-07-24T22:31:54.000Z",
+    "explorer_url": "https://coston2-explorer.flare.network/tx/0x9d5792a5fa3660ce37527a4c7314cfcb0ff1945b09f3359073f8c1cc3492b412"
+  },
+  "tee_signer_note": "Initialized from official FCC simulated-TEE signing identity.",
+  "fcc_identity_evidence": "fcc-proxy:https://hat-rise-algorithm-wonderful.trycloudflare.com;extension:0x0000000000000000000000000000000000000000000000000000000000010098"
 }

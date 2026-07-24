@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-07-24T23:02:02Z",
+  "target": "Flare Summer Signal submission video",
+  "voice": "en-US-GuyNeural",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "duration_seconds": 76.49,
+  "audio_duration_seconds": 76.512,
+  "captions": "burned into generated scene frames; standalone SRT also emitted",
+  "canonical_evidence": "artifacts/coston2_fcc_final_evidence.json",
+  "scene_durations_seconds": {
+    "01_hook": 8.52,
+    "02_problem": 12.384,
+    "03_private_bids": 9.888,
+    "04_fcc": 9.384,
+    "05_verification": 8.952,
+    "06_settlement": 9.576,
+    "07_proof": 7.872,
+    "08_end": 9.936
+  },
+  "outputs": {
+    "mp4": "artifacts/video/signalprocure_flare_submission.mp4",
+    "narration_txt": "artifacts/video/narration.txt",
+    "narration_mp3": "artifacts/video/narration.mp3",
+    "subtitles_srt": "artifacts/video/subtitles.srt",
+    "thumbnail_png": "artifacts/video/thumbnail.png"
+  },
+  "evidence_facts": {
+    "network": "Coston2",
+    "fcc_mode": "Official Flare FCC simulated-TEE mode on real Coston2.",
+    "escrow": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+    "extension_id": "0x0000000000000000000000000000000000000000000000000000000000010098",
+    "instruction_sender": "0xb5E81b755A275519759A15CE31BD51382691A0A8",
+    "tee_signer": "0x0d4c55998b3F9852E0F04A8a449D03B27d4598Fe",
+    "purchase_id": "1",
+    "supplier": "0x3333333333333333333333333333333333333333",
+    "supplier_ftestxrp_delta_raw": "0 -> 100000",
+    "relay_tx": "0x234033dd681cda44ab97bb328c8d62cf9f515ac5b2ebfe6052b8bb17dca639b8",
+    "settlement_tx": "0xba3a663497b35bfa5978fc30bc85c65c4d08441cb300cf4a0ca200f70474e103",
+    "final_state": "Settled"
+  },
+  "sha256": {
+    "mp4": "661c28f4e42e4940c7d6c62b00b9b5fb96cf184decf0777bec47e0e6c5ecc1be",
+    "narration_mp3": "9704dd030604f7683e9f66f79e2c6d6d18fc940b105ae0bca2577438fb954082",
+    "subtitles_srt": "f800ac9beef7ba2753f062990bc0bd65216c16b2d94c2031bdb7aeedbdf5e28f",
+    "thumbnail_png": "9cf9d57e74f96c93d1fc30d08dc3cdb1146eefff8a065e9c6acc229dd5ef4a3a"
+  }
+}

@@ -1,63 +1,124 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from app.core import demo_payload
+EVIDENCE = ROOT / "artifacts" / "coston2_fcc_final_evidence.json"
+OUT = ROOT / "artifacts" / "DORAHACKS_FINAL.md"
 
-artifact = ROOT / "artifacts" / "deployment.json"
-deployment = json.loads(artifact.read_text()) if artifact.exists() else None
-demo = demo_payload()
 
-status = "Coston2 deployed" if deployment else "LOCAL ONLY — deploy before submission"
-contract = deployment.get("signalprocure_escrow") if deployment else "<DEPLOY_ME>"
-tx = deployment.get("deployment_tx") if deployment else "<DEPLOY_TX>"
-tee = deployment.get("tee_signer") if deployment else "<FCC_TEE_SIGNER>"
+def main() -> None:
+    ev = json.loads(EVIDENCE.read_text())
+    supplier = ev["confidential_decision_public_fields"]["supplier"]
+    body = f"""# SignalProcure
 
-body = f"""# SignalProcure — DoraHacks final copy
+## Selected Bounties
 
-## Selected bounties
 - Confidential Compute Apps
 - Interoperable Asset Products
 
-## One-liner
-SignalProcure lets companies and AI agents evaluate supplier bids privately inside Flare Confidential Compute, publish only a verifiable award, and settle the winning supplier with FAssets-compatible XRP liquidity.
+## Short Product Description
 
-## Target user
-Procurement teams, sourcing platforms, treasury teams, and autonomous purchasing agents that cannot reveal competitive bid terms on a public chain.
+SignalProcure is private procurement infrastructure for AI agents on Flare. It lets a buyer commit an RFQ, evaluate supplier bids through Flare Confidential Compute, verify the confidential award on-chain, and settle the winning supplier with an XRP-compatible asset.
 
-## Product flow
-Private RFQ → encrypted bid bundle → deterministic policy in FCC → TEE-signed award → on-chain verification → FTestXRP/FXRP-compatible settlement.
+Private supplier bids. Verifiable confidential decisions. Interoperable XRP settlement.
 
-## Flare integration
-1. **FCC:** raw supplier bids and policy evaluation are designed to execute inside a TEE extension; only the winner and cryptographic commitments leave the private boundary.
-2. **FAssets:** the escrow accepts the Coston2 FTestXRP ERC-20 (`0x0b6A3645c240605887a5532109323A3E12273dc7`) and is mainnet-FXRP compatible.
-3. **FTSOv2:** XRP/USD is resolved through FlareContractRegistry and read from FTSOv2 for a protocol-native price reference.
+## Target User
 
-## Evidence
-- Status: **{status}**
-- SignalProcureEscrow: `{contract}`
-- Deployment transaction: `{tx}`
-- FCC/simulated-TEE signer: `{tee}`
-- RFQ commitment: `{demo['rfq_commitment']}`
-- Bid bundle commitment: `{demo['bid_bundle_commitment']}`
-- Policy commitment: `{demo['decision']['policy_commitment']}`
+Procurement teams, sourcing platforms, treasury teams, and autonomous purchasing agents that need competitive supplier bidding without publishing raw commercial terms on-chain.
 
-## What was built during Summer Signal
-Flare-specific escrow, chain/domain-bound confidential award verification, FAssets settlement path, FTSOv2 registry integration, FCC handler core, deterministic procurement policy, API/UI, deployment evidence tooling, tests and judge documentation.
+## Demo / Video
 
-## Existing work disclosure
-The general procurement-agent thesis predates Summer Signal. The Flare-specific smart contracts, FCC architecture/handler, Flare protocol integrations and hackathon demo are the new work represented by this repository. Update this paragraph against git history before submission.
+Final demo video: `artifacts/video/signalprocure_flare_submission.mp4`
+Thumbnail: `artifacts/video/thumbnail.png`
+Video manifest: `artifacts/video/video_manifest.json`
 
-## Integrity note
-Synthetic suppliers in the demo are illustrative. Do not claim real users, live procurement spend, production FCC attestation, Coston2 transactions, or partner traction unless separately evidenced.
+## GitHub
+
+Public repository URL: `<ADD_PUBLIC_GITHUB_URL>`
+
+## How Flare Is Used
+
+SignalProcure was demonstrated using the official Flare Confidential Compute simulated-TEE developer workflow connected to real Coston2.
+
+- **Flare Confidential Compute:** the procurement decision path uses FCC extension registration, instruction submission, FCC `ActionResult`, simulated-TEE signing identity, and on-chain signature verification.
+- **Coston2:** the escrow deployment, procurement lifecycle, FCC relay, and supplier settlement are real Coston2 transactions.
+- **FTestXRP / FAssets-compatible settlement:** the winning supplier was settled in FTestXRP on Coston2. The escrow is asset-generic and designed for FXRP-compatible settlement.
+- **FTSOv2:** the contract resolves FtsoV2 through FlareContractRegistry and exposes an XRP/USD reference price read.
+
+Honest FCC scope: TEE hardware attestation is simulated in this developer mode. The Coston2 transactions and FCC `ActionResult` path are real.
+
+## Deployment Details
+
+| Item | Value |
+| --- | --- |
+| Network | Coston2, chainId `{ev["chain_id"]}` |
+| SignalProcureEscrow | `{ev["signalprocure_escrow"]}` |
+| Escrow explorer | `{ev["signalprocure_escrow_explorer"]}` |
+| FCC extension ID | `{ev["extension_id"]}` |
+| InstructionSender | `{ev["instruction_sender"]}` |
+| TEE signer | `{ev["tee_signer"]}` |
+| Purchase ID | `{ev["purchase_id"]}` |
+| Settlement token | FTestXRP `0x0b6A3645c240605887a5532109323A3E12273dc7` |
+| Settlement amount | `{ev["ftestxrp_amount_raw"]}` raw FTestXRP |
+| Supplier | `{supplier}` |
+| Supplier balance delta | `{ev["supplier_balance_before_raw"]} -> {ev["supplier_balance_after_raw"]}` raw FTestXRP |
+| Final state | `{ev["final_state"]}` |
+
+Key transactions:
+
+- Purchase create: `{ev["evidence"]["purchase"]["create"]["explorer_url"]}`
+- Purchase fund: `{ev["evidence"]["purchase"]["fund"]["explorer_url"]}`
+- Decision request: `{ev["evidence"]["purchase"]["request_decision"]["explorer_url"]}`
+- FCC instruction submit: `{ev["evidence"]["submit_instruction"]["explorer_url"]}`
+- FCC decision relay: `{ev["evidence"]["relay_fcc_decision"]["explorer_url"]}`
+- Supplier settlement: `{ev["evidence"]["settle"]["explorer_url"]}`
+
+Canonical evidence:
+
+- `artifacts/coston2_fcc_final_evidence.json`
+- `artifacts/coston2_readonly_verification.json`
+
+## What Was Newly Built
+
+- Flare-specific `SignalProcureEscrow` contract.
+- FCC `ActionResult` verification in Solidity.
+- Official FCC simulated-TEE developer workflow integration on Coston2.
+- Private bid commitment model and canonical commitment verification.
+- Fail-closed FCC handler semantics.
+- FTestXRP supplier settlement path.
+- Coston2 evidence recorder and read-only verifier.
+- Local API/UI, policy engine, tests, demo video, and judge documentation.
+
+Prior concept reused: the general procurement-agent product thesis and sourcing workflow.
+
+## Traction / Testing Statement
+
+No production users or commercial traction are claimed. The submission is backed by automated local tests and real Coston2 execution evidence:
+
+- Solidity tests: 21 passing.
+- Python tests: 9 passing.
+- Local cryptographic E2E: passing.
+- Coston2 preflight: passing.
+- Read-only Coston2 verification: passing.
+- Final video validation: 76.49s, 1920x1080, H.264, AAC, Edge TTS voice `en-US-GuyNeural`.
+
+## Technical Note: Purchase 0
+
+An earlier purchase, `0`, used a non-canonical bid-bundle commitment and was intentionally left unfinalized when the FCC handler rejected it. The verification was not weakened to make the transaction succeed. Purchase `1` uses the canonical commitment and completed successfully. This demonstrates fail-closed behavior.
 
 ## Roadmap
-Pilot private RFQs with design partners; add supplier credential proofs, disputes/milestone releases, stable-value quote conversion, and production-grade confidential deployment.
+
+- Production FCC deployment with hardware attestation when available.
+- Supplier credential proofs and compliance gates.
+- Milestone escrow, disputes, and partial settlement.
+- Stable-value quote conversion using Flare price feeds.
+- SDK for autonomous buyer agents.
 """
-out = ROOT / "artifacts" / "DORAHACKS_FINAL.md"
-out.write_text(body)
-print(out)
+    OUT.write_text(body)
+    print(OUT)
+
+
+if __name__ == "__main__":
+    main()
